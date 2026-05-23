@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard – Petal</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Your custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        🌿 Free shipping on orders over $50 &nbsp;|&nbsp; Use code <strong>GLOW20</strong> for 20% off 🌸
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">petal</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                </ul>
+                <div class="nav-icons d-flex align-items-center gap-3">
+                    <a href="#"><i class="bi bi-search"></i></a>
+                    <a href="login.html"><i class="bi bi-person"></i></a>
+                    <a href="#"><i class="bi bi-heart"></i></a>
+                    <a href="cart.html" class="cart-icon">
+                        <i class="bi bi-bag"></i>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- DASHBOARD SECTION -->
+    <section class="dashboard-section">
+        <div class="container">
+            <div class="row g-4">
+
+                <!-- LEFT: Sidebar -->
+                <div class="col-12 col-lg-3">
+                    <div class="dashboard-sidebar">
+
+                        <!-- Profile -->
+                        <div class="dash-profile">
+                            <div class="dash-avatar">🌸</div>
+                            <h6>Jane Doe</h6>
+                            <span>jane@example.com</span>
+                        </div>
+
+                        <!-- Sidebar Nav -->
+                        <ul class="dash-nav">
+                            <li class="active">
+                                <i class="bi bi-grid"></i> Dashboard
+                            </li>
+                            <li>
+                                <i class="bi bi-bag"></i> My Orders
+                            </li>
+                            <li>
+                                <i class="bi bi-heart"></i> Wishlist
+                            </li>
+                            <li>
+                                <i class="bi bi-person"></i> Edit Profile
+                            </li>
+                            <li>
+                                <i class="bi bi-geo-alt"></i> Addresses
+                            </li>
+                            <li>
+                                <i class="bi bi-star"></i> My Reviews
+                            </li>
+                            <li class="logout">
+                                <i class="bi bi-box-arrow-right"></i> Log Out
+                            </li>
+                        </ul>
+
+                    </div>
+                </div>
+
+                <!-- RIGHT: Main Content -->
+                <div class="col-12 col-lg-9">
+
+                    <!-- Welcome Header -->
+                    <div class="dash-welcome">
+                        <div>
+                            <h2>Welcome back, Jane! 👋</h2>
+                            <p>Here's what's happening with your account</p>
+                        </div>
+                        <a href="products.html" class="btn btn-primary-petal">Shop Now →</a>
+                    </div>
+
+                    <!-- Stat Cards -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-6 col-md-3">
+                            <div class="dash-stat-card">
+                                <div class="dash-stat-icon">
+                                    <i class="bi bi-bag-check"></i>
+                                </div>
+                                <h4>12</h4>
+                                <p>Total Orders</p>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="dash-stat-card">
+                                <div class="dash-stat-icon">
+                                    <i class="bi bi-heart"></i>
+                                </div>
+                                <h4>8</h4>
+                                <p>Wishlist Items</p>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="dash-stat-card">
+                                <div class="dash-stat-icon">
+                                    <i class="bi bi-star"></i>
+                                </div>
+                                <h4>340</h4>
+                                <p>Petal Points</p>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="dash-stat-card">
+                                <div class="dash-stat-icon">
+                                    <i class="bi bi-gift"></i>
+                                </div>
+                                <h4>2</h4>
+                                <p>Active Coupons</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Orders Table -->
+                    <div class="dash-card">
+                        <div class="dash-card-header">
+                            <h5>Recent Orders</h5>
+                            <a href="#">View All</a>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table dash-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order #</th>
+                                        <th>Date</th>
+                                        <th>Items</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#PET-1024</td>
+                                        <td>May 20, 2026</td>
+                                        <td>3 items</td>
+                                        <td>$79.97</td>
+                                        <td><span class="status-badge delivered">Delivered</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#PET-1018</td>
+                                        <td>May 12, 2026</td>
+                                        <td>2 items</td>
+                                        <td>$54.98</td>
+                                        <td><span class="status-badge delivered">Delivered</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#PET-1031</td>
+                                        <td>May 22, 2026</td>
+                                        <td>1 item</td>
+                                        <td>$29.99</td>
+                                        <td><span class="status-badge shipped">Shipped</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>#PET-1035</td>
+                                        <td>May 24, 2026</td>
+                                        <td>4 items</td>
+                                        <td>$112.95</td>
+                                        <td><span class="status-badge processing">Processing</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Wishlist Preview -->
+                    <div class="dash-card mt-4">
+                        <div class="dash-card-header">
+                            <h5>My Wishlist</h5>
+                            <a href="#">View All</a>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-6 col-md-3">
+                                <div class="wish-item">
+                                    <div class="wish-img">🧴</div>
+                                    <p>Vitamin C Serum</p>
+                                    <span>$29.99</span>
+                                    <button class="btn btn-add-cart mt-2" onclick="addToCart()">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="wish-item">
+                                    <div class="wish-img">🌿</div>
+                                    <p>Rose Clay Mask</p>
+                                    <span>$34.99</span>
+                                    <button class="btn btn-add-cart mt-2" onclick="addToCart()">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="wish-item">
+                                    <div class="wish-img">☀️</div>
+                                    <p>Glow Sunscreen</p>
+                                    <span>$19.99</span>
+                                    <button class="btn btn-add-cart mt-2" onclick="addToCart()">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="wish-item">
+                                    <div class="wish-img">🫧</div>
+                                    <p>Foam Cleanser</p>
+                                    <span>$18.99</span>
+                                    <button class="btn btn-add-cart mt-2" onclick="addToCart()">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h3 class="footer-brand">petal</h3>
+                    <p class="footer-desc">Your go-to destination for clean, effective, and beautiful skincare.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-tiktok"></i></a>
+                        <a href="#"><i class="bi bi-pinterest"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="footer-heading">Quick Links</h6>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Shop</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="footer-heading">Categories</h6>
+                    <ul class="footer-links">
+                        <li><a href="#">Cleansers</a></li>
+                        <li><a href="#">Moisturizers</a></li>
+                        <li><a href="#">Serums</a></li>
+                        <li><a href="#">Sunscreen</a></li>
+                        <li><a href="#">Masks</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h6 class="footer-heading">Contact Us</h6>
+                    <ul class="footer-contact">
+                        <li><i class="bi bi-envelope"></i> hello@petal.com</li>
+                        <li><i class="bi bi-telephone"></i> +1 (555) 123-4567</li>
+                        <li><i class="bi bi-geo-alt"></i> Istanbul, Turkey</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Petal Skincare. All rights reserved. Made with 🌸</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

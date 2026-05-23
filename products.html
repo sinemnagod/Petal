@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop – Petal</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Your custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        🌿 Free shipping on orders over $50 &nbsp;|&nbsp; Use code <strong>GLOW20</strong> for 20% off 🌸
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">petal</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="products.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                </ul>
+                <div class="nav-icons d-flex align-items-center gap-3">
+                    <a href="#"><i class="bi bi-search"></i></a>
+                    <a href="login.html"><i class="bi bi-person"></i></a>
+                    <a href="#"><i class="bi bi-heart"></i></a>
+                    <a href="cart.html" class="cart-icon">
+                        <i class="bi bi-bag"></i>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+        <div class="container">
+            <h1>All Products</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item active">Shop</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- SHOP SECTION -->
+    <section class="shop-section">
+        <div class="container">
+            <div class="row g-4">
+
+                <!-- SIDEBAR -->
+                <div class="col-12 col-lg-3">
+                    <div class="sidebar">
+
+                        <!-- Filter by Category -->
+                        <div class="filter-group">
+                            <h6 class="filter-title">Category</h6>
+                            <div class="form-check filter-check">
+                                <input class="form-check-input" type="checkbox" id="all" checked>
+                                <label class="form-check-label" for="all">All Products <span>(63)</span></label>
+                            </div>
+                            <div class="form-check filter-check">
+                                <input class="form-check-input" type="checkbox" id="cleansers">
+                                <label class="form-check-label" for="cleansers">Cleansers <span>(12)</span></label>
+                            </div>
+                            <div class="form-check filter-check">
+                                <input class="form-check-input" type="checkbox" id="moisturizers">
+                                <label class="form-check-label" for="moisturizers">Moisturizers <span>(18)</span></label>
+                            </div>
+                            <div class="form-check filter-check">
+                                <input class="form-check-input" type="checkbox" id="serums">
+                                <label class="form-check-label" for="serums">Serums <span>(15)</span></label>
+                            </div>
+                            <div class="form-check filter-check">
+                                <input class="form-check-input" type="checkbox" id="sunscreen">
+                                <label class="form-check-label" for="sunscreen">Sunscreen <span>(10)</span></label>
+                            </div>
+                            <div class="form-check filter-check">
+                                <input class="form-check-input" type="checkbox" id="masks">
+                                <label class="form-check-label" for="masks">Masks <span>(8)</span></label>
+                            </div>
+                        </div>
+
+                        <!-- Filter by Brand -->
+                        <div class="filter-group">
+                            <h6 class="filter-title">Brand</h6>
+                            <div class="form-check filter-check">
+                                <input class="form-check-input" type="checkbox" id="iunik">
+                                <label class="form-check-label" for="iunik">IUNIK <span>(12)</span></label>
+                            </div>
+                            <div class="form-check filter-check">
+                                <input class="form-check-input" type="checkbox" id="anua">
+                                <label class="form-check-label" for="anua">Anua <span>(8)</span></label>
+                            </div>
+                            <div class="form-check filter-check">
+                                <input class="form-check-input" type="checkbox" id="joseon">
+                                <label class="form-check-label" for="joseon">Beauty of Joseon <span>(10)</span></label>
+                            </div>
+                            <div class="form-check filter-check">
+                                <input class="form-check-input" type="checkbox" id="medicube">
+                                <label class="form-check-label" for="medicube">Medicube <span>(9)</span></label>
+                            </div>
+                            <div class="form-check filter-check">
+                                <input class="form-check-input" type="checkbox" id="barulab">
+                                <label class="form-check-label" for="barulab">Barulab <span>(7)</span></label>
+                            </div>
+                        </div>
+
+                        <!-- Filter by Skin Type -->
+                        <div class="filter-group">
+                            <h6 class="filter-title">Skin Type</h6>
+                            <div class="form-check filter-check">
+                                <input class="form-check-input" type="checkbox" id="normal">
+                                <label class="form-check-label" for="normal">Normal</label>
+                            </div>
+                            <div class="form-check filter-check">
+                                <input class="form-check-input" type="checkbox" id="dry">
+                                <label class="form-check-label" for="dry">Dry</label>
+                            </div>
+                            <div class="form-check filter-check">
+                                <input class="form-check-input" type="checkbox" id="oily">
+                                <label class="form-check-label" for="oily">Oily</label>
+                            </div>
+                            <div class="form-check filter-check">
+                                <input class="form-check-input" type="checkbox" id="combination">
+                                <label class="form-check-label" for="combination">Combination</label>
+                            </div>
+                            <div class="form-check filter-check">
+                                <input class="form-check-input" type="checkbox" id="sensitive">
+                                <label class="form-check-label" for="sensitive">Sensitive</label>
+                            </div>
+                        </div>
+
+                        <!-- Filter by Price -->
+                        <div class="filter-group">
+                            <h6 class="filter-title">Price Range</h6>
+                            <input type="range" class="price-range" min="0" max="100" value="100" id="priceRange">
+                            <div class="price-range-labels">
+                                <span>$0</span>
+                                <span id="priceValue">$100</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- PRODUCTS GRID -->
+                <div class="col-12 col-lg-9">
+
+                    <!-- Top Bar -->
+                    <div class="shop-topbar">
+                        <p class="results-count">Showing <strong>12</strong> of 63 products</p>
+                        <select class="form-select sort-select">
+                            <option>Newest First</option>
+                            <option>Price: Low to High</option>
+                            <option>Price: High to Low</option>
+                            <option>Top Rated</option>
+                            <option>Best Selling</option>
+                        </select>
+                    </div>
+
+                    <!-- Products -->
+                    <div class="row g-4">
+
+                        <!-- Product 1 -->
+                        <div class="col-6 col-md-4">
+                            <div class="product-card">
+                                <div class="product-img">
+                                    <span class="product-badge">Best Seller</span>
+                                    <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
+                                    <div class="product-img-placeholder">🧴</div>
+                                </div>
+                                <div class="product-info">
+                                    <span class="product-brand">IUNIK</span>
+                                    <h6><a href="product-detail.html">Vitamin C Serum</a></h6>
+                                    <div class="product-rating">
+                                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-half"></i><span>(128)</span>
+                                    </div>
+                                    <div class="product-price">
+                                        <span class="price-new">$29.99</span>
+                                        <span class="price-old">$39.99</span>
+                                    </div>
+                                    <button class="btn btn-add-cart" onclick="addToCart()">
+                                        <i class="bi bi-bag-plus"></i> Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 2 -->
+                        <div class="col-6 col-md-4">
+                            <div class="product-card">
+                                <div class="product-img">
+                                    <span class="product-badge">New</span>
+                                    <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
+                                    <div class="product-img-placeholder">💧</div>
+                                </div>
+                                <div class="product-info">
+                                    <span class="product-brand">Anua</span>
+                                    <h6><a href="product-detail.html">Hydrating Moisturizer</a></h6>
+                                    <div class="product-rating">
+                                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star"></i><span>(96)</span>
+                                    </div>
+                                    <div class="product-price">
+                                        <span class="price-new">$24.99</span>
+                                        <span class="price-old">$32.99</span>
+                                    </div>
+                                    <button class="btn btn-add-cart" onclick="addToCart()">
+                                        <i class="bi bi-bag-plus"></i> Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 3 -->
+                        <div class="col-6 col-md-4">
+                            <div class="product-card">
+                                <div class="product-img">
+                                    <span class="product-badge sale-badge">-25%</span>
+                                    <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
+                                    <div class="product-img-placeholder">☀️</div>
+                                </div>
+                                <div class="product-info">
+                                    <span class="product-brand">Beauty of Joseon</span>
+                                    <h6><a href="product-detail.html">Glow Sunscreen SPF 50</a></h6>
+                                    <div class="product-rating">
+                                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i><span>(74)</span>
+                                    </div>
+                                    <div class="product-price">
+                                        <span class="price-new">$19.99</span>
+                                        <span class="price-old">$26.99</span>
+                                    </div>
+                                    <button class="btn btn-add-cart" onclick="addToCart()">
+                                        <i class="bi bi-bag-plus"></i> Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 4 -->
+                        <div class="col-6 col-md-4">
+                            <div class="product-card">
+                                <div class="product-img">
+                                    <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
+                                    <div class="product-img-placeholder">🌿</div>
+                                </div>
+                                <div class="product-info">
+                                    <span class="product-brand">Medicube</span>
+                                    <h6><a href="product-detail.html">Rose Clay Mask</a></h6>
+                                    <div class="product-rating">
+                                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-half"></i><span>(64)</span>
+                                    </div>
+                                    <div class="product-price">
+                                        <span class="price-new">$34.99</span>
+                                        <span class="price-old">$44.99</span>
+                                    </div>
+                                    <button class="btn btn-add-cart" onclick="addToCart()">
+                                        <i class="bi bi-bag-plus"></i> Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 5 -->
+                        <div class="col-6 col-md-4">
+                            <div class="product-card">
+                                <div class="product-img">
+                                    <span class="product-badge">Best Seller</span>
+                                    <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
+                                    <div class="product-img-placeholder">🫧</div>
+                                </div>
+                                <div class="product-info">
+                                    <span class="product-brand">Barulab</span>
+                                    <h6><a href="product-detail.html">Gentle Foam Cleanser</a></h6>
+                                    <div class="product-rating">
+                                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star"></i><span>(89)</span>
+                                    </div>
+                                    <div class="product-price">
+                                        <span class="price-new">$18.99</span>
+                                        <span class="price-old">$24.99</span>
+                                    </div>
+                                    <button class="btn btn-add-cart" onclick="addToCart()">
+                                        <i class="bi bi-bag-plus"></i> Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Product 6 -->
+                        <div class="col-6 col-md-4">
+                            <div class="product-card">
+                                <div class="product-img">
+                                    <span class="product-badge sale-badge">-20%</span>
+                                    <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
+                                    <div class="product-img-placeholder">🌸</div>
+                                </div>
+                                <div class="product-info">
+                                    <span class="product-brand">IUNIK</span>
+                                    <h6><a href="product-detail.html">Propolis Synergy Serum</a></h6>
+                                    <div class="product-rating">
+                                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-half"></i><span>(112)</span>
+                                    </div>
+                                    <div class="product-price">
+                                        <span class="price-new">$27.99</span>
+                                        <span class="price-old">$34.99</span>
+                                    </div>
+                                    <button class="btn btn-add-cart" onclick="addToCart()">
+                                        <i class="bi bi-bag-plus"></i> Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- End Products Row -->
+
+                </div>
+                <!-- End Products Grid -->
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h3 class="footer-brand">petal</h3>
+                    <p class="footer-desc">Your go-to destination for clean, effective, and beautiful skincare.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-tiktok"></i></a>
+                        <a href="#"><i class="bi bi-pinterest"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="footer-heading">Quick Links</h6>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Shop</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="footer-heading">Categories</h6>
+                    <ul class="footer-links">
+                        <li><a href="#">Cleansers</a></li>
+                        <li><a href="#">Moisturizers</a></li>
+                        <li><a href="#">Serums</a></li>
+                        <li><a href="#">Sunscreen</a></li>
+                        <li><a href="#">Masks</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h6 class="footer-heading">Contact Us</h6>
+                    <ul class="footer-contact">
+                        <li><i class="bi bi-envelope"></i> hello@petal.com</li>
+                        <li><i class="bi bi-telephone"></i> +1 (555) 123-4567</li>
+                        <li><i class="bi bi-geo-alt"></i> Istanbul, Turkey</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Petal Skincare. All rights reserved. Made with 🌸</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

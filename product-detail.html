@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitamin C Serum – Petal</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Your custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        🌿 Free shipping on orders over $50 &nbsp;|&nbsp; Use code <strong>GLOW20</strong> for 20% off 🌸
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">petal</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="products.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                </ul>
+                <div class="nav-icons d-flex align-items-center gap-3">
+                    <a href="#"><i class="bi bi-search"></i></a>
+                    <a href="login.html"><i class="bi bi-person"></i></a>
+                    <a href="#"><i class="bi bi-heart"></i></a>
+                    <a href="cart.html" class="cart-icon">
+                        <i class="bi bi-bag"></i>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- BREADCRUMB -->
+    <div class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item"><a href="products.html">Serums</a></li>
+                    <li class="breadcrumb-item active">Vitamin C Serum</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAIL SECTION -->
+    <section class="product-detail-section">
+        <div class="container">
+            <div class="row g-5">
+
+                <!-- Left: Product Images -->
+                <div class="col-12 col-lg-5">
+                    <div class="product-detail-img-main">
+                        <div class="detail-img-placeholder">🧴</div>
+                    </div>
+                    <div class="product-thumbnails">
+                        <div class="thumbnail active">🧴</div>
+                        <div class="thumbnail">✨</div>
+                        <div class="thumbnail">💧</div>
+                        <div class="thumbnail">🌿</div>
+                    </div>
+                </div>
+
+                <!-- Right: Product Info -->
+                <div class="col-12 col-lg-7">
+
+                    <span class="product-brand-detail">IUNIK</span>
+                    <h1 class="product-title-detail">Vitamin C Serum</h1>
+
+                    <!-- Rating -->
+                    <div class="detail-rating">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-half"></i>
+                        <span class="rating-score">4.5</span>
+                        <span class="rating-count">(128 reviews)</span>
+                    </div>
+
+                    <!-- Price -->
+                    <div class="detail-price">
+                        <span class="detail-price-new">$29.99</span>
+                        <span class="detail-price-old">$39.99</span>
+                        <span class="detail-discount">-25% OFF</span>
+                    </div>
+
+                    <!-- Description -->
+                    <p class="detail-description">
+                        A powerful brightening serum packed with 70% Jeju Vitamin C and 30% Niacinamide. 
+                        Helps reduce dark spots, even skin tone, and boost radiance. Suitable for all skin types, 
+                        especially dull and uneven skin.
+                    </p>
+
+                    <!-- Skin Type Tags -->
+                    <div class="skin-type-tags">
+                        <span class="skin-tag">✓ All Skin Types</span>
+                        <span class="skin-tag">✓ Vegan</span>
+                        <span class="skin-tag">✓ Cruelty Free</span>
+                        <span class="skin-tag">✓ Fragrance Free</span>
+                    </div>
+
+                    <!-- Quantity + Add to Cart -->
+                    <div class="detail-actions">
+                        <div class="quantity-selector">
+                            <button class="qty-btn" onclick="decreaseQty()">−</button>
+                            <span id="qty">1</span>
+                            <button class="qty-btn" onclick="increaseQty()">+</button>
+                        </div>
+                        <button class="btn btn-primary-petal detail-cart-btn" onclick="addToCart()">
+                            <i class="bi bi-bag-plus"></i> Add to Cart
+                        </button>
+                        <button class="btn detail-wish-btn">
+                            <i class="bi bi-heart"></i>
+                        </button>
+                    </div>
+
+                    <!-- Delivery Info -->
+                    <div class="delivery-info">
+                        <div class="delivery-item">
+                            <i class="bi bi-truck"></i>
+                            <span>Free delivery on orders over $50</span>
+                        </div>
+                        <div class="delivery-item">
+                            <i class="bi bi-arrow-return-left"></i>
+                            <span>Easy 30-day returns</span>
+                        </div>
+                        <div class="delivery-item">
+                            <i class="bi bi-shield-check"></i>
+                            <span>100% authentic products</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TABS SECTION -->
+            <div class="product-tabs">
+                <ul class="nav nav-tabs petal-tabs" id="productTabs">
+                    <li class="nav-item">
+                        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#description">Description</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#ingredients">Ingredients</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#howtouse">How to Use</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#reviews">Reviews</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content petal-tab-content">
+
+                    <!-- Description Tab -->
+                    <div class="tab-pane fade show active" id="description">
+                        <p>The IUNIK Vitamin C Serum is formulated with a high concentration of stabilized Vitamin C derived from Jeju citrus fruits. This lightweight serum absorbs quickly and works to visibly brighten skin, reduce the appearance of dark spots, and protect against environmental damage.</p>
+                        <p>With the added benefits of Niacinamide, this serum also helps minimize pores and improve overall skin texture for a smoother, more radiant complexion.</p>
+                    </div>
+
+                    <!-- Ingredients Tab -->
+                    <div class="tab-pane fade" id="ingredients">
+                        <p><strong>Key Ingredients:</strong></p>
+                        <ul class="ingredients-list">
+                            <li>🍊 <strong>70% Vitamin C</strong> — Brightens and protects skin</li>
+                            <li>💧 <strong>30% Niacinamide</strong> — Minimizes pores, evens tone</li>
+                            <li>🌿 <strong>Centella Asiatica</strong> — Soothes and calms irritation</li>
+                            <li>✨ <strong>Hyaluronic Acid</strong> — Deep hydration</li>
+                        </ul>
+                        <p class="ingredients-note">Full ingredients: Water, Ascorbic Acid, Niacinamide, Centella Asiatica Extract, Sodium Hyaluronate, Glycerin, Panthenol...</p>
+                    </div>
+
+                    <!-- How to Use Tab -->
+                    <div class="tab-pane fade" id="howtouse">
+                        <ol class="howtouse-list">
+                            <li>Start with a clean, toned face</li>
+                            <li>Take 2-3 drops of serum onto fingertips</li>
+                            <li>Gently press and pat onto face and neck</li>
+                            <li>Allow to absorb for 1-2 minutes</li>
+                            <li>Follow with moisturizer</li>
+                            <li>Use morning and/or evening — always apply SPF in the morning</li>
+                        </ol>
+                    </div>
+
+                    <!-- Reviews Tab -->
+                    <div class="tab-pane fade" id="reviews">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <strong>Sarah M.</strong>
+                                <div class="review-stars">
+                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                </div>
+                            </div>
+                            <p>"My skin has never looked brighter! I've been using this for 3 weeks and already see a difference in my dark spots."</p>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-header">
+                                <strong>Emily K.</strong>
+                                <div class="review-stars">
+                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star"></i>
+                                </div>
+                            </div>
+                            <p>"Light texture, absorbs fast. Love that it has no fragrance — great for my sensitive skin."</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- RELATED PRODUCTS -->
+            <div class="related-products">
+                <div class="section-header">
+                    <h2>You May Also Like</h2>
+                </div>
+                <div class="row g-4">
+                    <div class="col-6 col-md-3">
+                        <div class="product-card">
+                            <div class="product-img">
+                                <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
+                                <div class="product-img-placeholder">💧</div>
+                            </div>
+                            <div class="product-info">
+                                <span class="product-brand">Anua</span>
+                                <h6><a href="product-detail.html">Hydrating Moisturizer</a></h6>
+                                <div class="product-price">
+                                    <span class="price-new">$24.99</span>
+                                    <span class="price-old">$32.99</span>
+                                </div>
+                                <button class="btn btn-add-cart" onclick="addToCart()">
+                                    <i class="bi bi-bag-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="product-card">
+                            <div class="product-img">
+                                <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
+                                <div class="product-img-placeholder">☀️</div>
+                            </div>
+                            <div class="product-info">
+                                <span class="product-brand">Beauty of Joseon</span>
+                                <h6><a href="product-detail.html">Glow Sunscreen SPF 50</a></h6>
+                                <div class="product-price">
+                                    <span class="price-new">$19.99</span>
+                                    <span class="price-old">$26.99</span>
+                                </div>
+                                <button class="btn btn-add-cart" onclick="addToCart()">
+                                    <i class="bi bi-bag-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="product-card">
+                            <div class="product-img">
+                                <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
+                                <div class="product-img-placeholder">🌿</div>
+                            </div>
+                            <div class="product-info">
+                                <span class="product-brand">Medicube</span>
+                                <h6><a href="product-detail.html">Rose Clay Mask</a></h6>
+                                <div class="product-price">
+                                    <span class="price-new">$34.99</span>
+                                    <span class="price-old">$44.99</span>
+                                </div>
+                                <button class="btn btn-add-cart" onclick="addToCart()">
+                                    <i class="bi bi-bag-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="product-card">
+                            <div class="product-img">
+                                <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
+                                <div class="product-img-placeholder">🫧</div>
+                            </div>
+                            <div class="product-info">
+                                <span class="product-brand">Barulab</span>
+                                <h6><a href="produc
