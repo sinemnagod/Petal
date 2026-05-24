@@ -147,5 +147,4 @@ git clone https://github.com/sinemnagod/Petal.git
 ## 👥 Team
 
 Developed as part of SEN418 – Business Application Design and Development  
-Instructor: Assist. Prof. Dr. Raimon Bawazir  
 Submission: May 2026
