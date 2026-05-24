@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propolis Synergy Serum – Petal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="announcement-bar">
+        🌿 Free shipping on orders over $50 &nbsp;|&nbsp; Use code <strong>GLOW20</strong> for 20% off 🌸
+    </div>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">petal</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="products.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html#contact">Contact</a></li>
+                </ul>
+                <div class="nav-icons d-flex align-items-center gap-3">
+                    <a href="#" onclick="toggleSearch(event)"><i class="bi bi-search"></i></a>
+                    <a href="login.html"><i class="bi bi-person"></i></a>
+                    <a href="#"><i class="bi bi-heart"></i></a>
+                    <a href="cart.html" class="cart-icon">
+                        <i class="bi bi-bag"></i>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="search-bar-wrapper" id="searchBar">
+        <div class="container">
+            <div class="search-inner">
+                <input type="text" id="searchInput" placeholder="Search for products, brands..." oninput="handleSearch(this.value)">
+                <i class="bi bi-search search-bar-icon"></i>
+                <button class="search-close" onclick="toggleSearch(event)"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <div class="page-header">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item"><a href="products.html">Serums</a></li>
+                    <li class="breadcrumb-item active">Propolis Synergy Serum</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <section class="product-detail-section">
+        <div class="container">
+            <div class="row g-5">
+
+                <div class="col-12 col-lg-5">
+                    <div class="product-detail-img-main">
+                        <div class="detail-img-placeholder">🌸</div>
+                    </div>
+                    <div class="product-thumbnails">
+                        <div class="thumbnail active">🌸</div>
+                        <div class="thumbnail">✨</div>
+                        <div class="thumbnail">💧</div>
+                        <div class="thumbnail">🌿</div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-7">
+                    <span class="product-brand-detail">IUNIK</span>
+                    <h1 class="product-title-detail">Propolis Synergy Serum</h1>
+
+                    <div class="detail-rating">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-half"></i>
+                        <span class="rating-score">4.5</span>
+                        <span class="rating-count">(112 reviews)</span>
+                    </div>
+
+                    <div class="detail-price">
+                        <span class="detail-price-new">$27.99</span>
+                        <span class="detail-price-old">$34.99</span>
+                        <span class="detail-discount">-20% OFF</span>
+                    </div>
+
+                    <p class="detail-description">
+                        A powerful brightening and healing serum packed with 72.6% Propolis Extract
+                        and Vitamin B5. Helps fade acne scars, soothe inflammation, and restore
+                        skin's natural radiance. Lightweight formula suitable for normal to oily skin types.
+                    </p>
+
+                    <div class="skin-type-tags">
+                        <span class="skin-tag">✓ Normal Skin</span>
+                        <span class="skin-tag">✓ Oily Skin</span>
+                        <span class="skin-tag">✓ Acne Prone</span>
+                        <span class="skin-tag">✓ Cruelty Free</span>
+                    </div>
+
+                    <div class="detail-actions">
+                        <div class="quantity-selector">
+                            <button class="qty-btn" onclick="decreaseQty()">−</button>
+                            <span id="qty">1</span>
+                            <button class="qty-btn" onclick="increaseQty()">+</button>
+                        </div>
+                        <button class="btn btn-primary-petal detail-cart-btn" onclick="addToCart('Propolis Synergy Serum', 'IUNIK', 27.99, '🌸')">
+                            <i class="bi bi-bag-plus"></i> Add to Cart
+                        </button>
+                        <button class="btn detail-wish-btn">
+                            <i class="bi bi-heart"></i>
+                        </button>
+                    </div>
+
+                    <div class="delivery-info">
+                        <div class="delivery-item"><i class="bi bi-truck"></i><span>Free delivery on orders over $50</span></div>
+                        <div class="delivery-item"><i class="bi bi-arrow-return-left"></i><span>Easy 30-day returns</span></div>
+                        <div class="delivery-item"><i class="bi bi-shield-check"></i><span>100% authentic products</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-tabs">
+                <ul class="nav nav-tabs petal-tabs" id="productTabs">
+                    <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#description">Description</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#ingredients">Ingredients</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#howtouse">How to Use</button></li>
+                    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#reviews">Reviews</button></li>
+                </ul>
+                <div class="tab-content petal-tab-content">
+                    <div class="tab-pane fade show active" id="description">
+                        <p>The IUNIK Propolis Synergy Serum harnesses the healing power of Korean Propolis Extract to repair damaged skin, fade post-acne marks, and restore a healthy glow. Its lightweight gel texture absorbs instantly without any stickiness.</p>
+                        <p>Combined with Vitamin B5 (Panthenol), this serum also deeply hydrates and accelerates skin recovery, making it a must-have for acne-prone and normal skin types.</p>
+                    </div>
+                    <div class="tab-pane fade" id="ingredients">
+                        <p><strong>Key Ingredients:</strong></p>
+                        <ul class="ingredients-list">
+                            <li>🍯 <strong>72.6% Propolis Extract</strong> — Heals, brightens, antibacterial</li>
+                            <li>💊 <strong>Vitamin B5 (Panthenol)</strong> — Deep hydration and repair</li>
+                            <li>🌿 <strong>Tea Tree Extract</strong> — Controls acne and bacteria</li>
+                            <li>✨ <strong>Niacinamide</strong> — Fades dark spots, minimizes pores</li>
+                        </ul>
+                        <p class="ingredients-note">Full ingredients: Propolis Extract, Water, Niacinamide, Panthenol, Melaleuca Alternifolia Leaf Extract, Glycerin...</p>
+                    </div>
+                    <div class="tab-pane fade" id="howtouse">
+                        <ol class="howtouse-list">
+                            <li>Apply after cleansing and toning</li>
+                            <li>Take 2-3 drops onto fingertips</li>
+                            <li>Gently press onto face focusing on problem areas</li>
+                            <li>Allow to fully absorb for 1-2 minutes</li>
+                            <li>Follow with moisturizer</li>
+                            <li>Use morning and evening for best results</li>
+                        </ol>
+                    </div>
+                    <div class="tab-pane fade" id="reviews">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <strong>Amy C.</strong>
+                                <div class="review-stars">
+                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                </div>
+                            </div>
+                            <p>"This serum cleared my acne scars in just 3 weeks! My skin looks so much more even and glowy. Absolute holy grail."</p>
+                        </div>
+                        <div class="review-card">
+                            <div class="review-header">
+                                <strong>Zara H.</strong>
+                                <div class="review-stars">
+                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i>
+                                </div>
+                            </div>
+                            <p>"Love the lightweight texture. Doesn't feel heavy or sticky. My skin feels healed and hydrated after just one week."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="related-products">
+                <div class="section-header"><h2>You May Also Like</h2></div>
+                <div class="row g-4">
+                    <div class="col-6 col-md-3">
+                        <div class="product-card">
+                            <div class="product-img"><button class="wishlist-btn"><i class="bi bi-heart"></i></button><div class="product-img-placeholder">🧴</div></div>
+                            <div class="product-info"><span class="product-brand">IUNIK</span><h6><a href="vitamin-c-serum.html">Vitamin C Serum</a></h6><div class="product-price"><span class="price-new">$29.99</span><span class="price-old">$39.99</span></div><button class="btn btn-add-cart" onclick="addToCart('Vitamin C Serum', 'IUNIK', 29.99, '🧴')"><i class="bi bi-bag-plus"></i> Add to Cart</button></div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="product-card">
+                            <div class="product-img"><button class="wishlist-btn"><i class="bi bi-heart"></i></button><div class="product-img-placeholder">💧</div></div>
+                            <div class="product-info"><span class="product-brand">Anua</span><h6><a href="hydrating-moisturizer.html">Hydrating Moisturizer</a></h6><div class="product-price"><span class="price-new">$24.99</span><span class="price-old">$32.99</span></div><button class="btn btn-add-cart" onclick="addToCart('Hydrating Moisturizer', 'Anua', 24.99, '💧')"><i class="bi bi-bag-plus"></i> Add to Cart</button></div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="product-card">
+                            <div class="product-img"><button class="wishlist-btn"><i class="bi bi-heart"></i></button><div class="product-img-placeholder">☀️</div></div>
+                            <div class="product-info"><span class="product-brand">Beauty of Joseon</span><h6><a href="glow-sunscreen.html">Glow Sunscreen SPF 50</a></h6><div class="product-price"><span class="price-new">$19.99</span><span class="price-old">$26.99</span></div><button class="btn btn-add-cart" onclick="addToCart('Glow Sunscreen SPF 50', 'Beauty of Joseon', 19.99, '☀️')"><i class="bi bi-bag-plus"></i> Add to Cart</button></div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="product-card">
+                            <div class="product-img"><button class="wishlist-btn"><i class="bi bi-heart"></i></button><div class="product-img-placeholder">🫧</div></div>
+                            <div class="product-info"><span class="product-brand">Barulab</span><h6><a href="gentle-foam-cleanser.html">Gentle Foam Cleanser</a></h6><div class="product-price"><span class="price-new">$18.99</span><span class="price-old">$24.99</span></div><button class="btn btn-add-cart" onclick="addToCart('Gentle Foam Cleanser', 'Barulab', 18.99, '🫧')"><i class="bi bi-bag-plus"></i> Add to Cart</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h3 class="footer-brand">petal</h3>
+                    <p class="footer-desc">Your go-to destination for clean, effective, and beautiful skincare.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-tiktok"></i></a>
+                        <a href="#"><i class="bi bi-pinterest"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="footer-heading">Quick Links</h6>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Shop</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="footer-heading">Categories</h6>
+                    <ul class="footer-links">
+                        <li><a href="products.html">Cleansers</a></li>
+                        <li><a href="products.html">Moisturizers</a></li>
+                        <li><a href="products.html">Serums</a></li>
+                        <li><a href="products.html">Sunscreen</a></li>
+                        <li><a href="products.html">Masks</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h6 class="footer-heading">Contact Us</h6>
+                    <ul class="footer-contact">
+                        <li><i class="bi bi-envelope"></i> hello@petal.com</li>
+                        <li><i class="bi bi-telephone"></i> +1 (555) 123-4567</li>
+                        <li><i class="bi bi-geo-alt"></i> Istanbul, Turkey</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Petal Skincare. All rights reserved. Made with 🌸</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

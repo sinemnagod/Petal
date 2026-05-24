@@ -3,25 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vitamin C Serum – Petal</title>
-
-    <!-- Bootstrap 5 -->
+    <title>Hydrating Moisturizer – Petal</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <!-- Your custom CSS -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <!-- ANNOUNCEMENT BAR -->
     <div class="announcement-bar">
         🌿 Free shipping on orders over $50 &nbsp;|&nbsp; Use code <strong>GLOW20</strong> for 20% off 🌸
     </div>
 
-    <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg sticky-top">
         <div class="container">
             <a class="navbar-brand" href="index.html">petal</a>
@@ -33,8 +26,8 @@
                     <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
                     <li class="nav-item"><a class="nav-link active" href="products.html">Shop</a></li>
                     <li class="nav-item"><a class="nav-link" href="products.html">Categories</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html#contact">Contact</a></li>
                 </ul>
                 <div class="nav-icons d-flex align-items-center gap-3">
                     <a href="#" onclick="toggleSearch(event)"><i class="bi bi-search"></i></a>
@@ -49,99 +42,85 @@
         </div>
     </nav>
 
-    <!-- SEARCH BAR -->
     <div class="search-bar-wrapper" id="searchBar">
         <div class="container">
             <div class="search-inner">
-                <input type="text" id="searchInput" placeholder="Search for products, brands..." 
-                    oninput="handleSearch(this.value)">
+                <input type="text" id="searchInput" placeholder="Search for products, brands..." oninput="handleSearch(this.value)">
                 <i class="bi bi-search search-bar-icon"></i>
-                <button class="search-close" onclick="toggleSearch(event)">
-                    <i class="bi bi-x-lg"></i>
-                </button>
+                <button class="search-close" onclick="toggleSearch(event)"><i class="bi bi-x-lg"></i></button>
             </div>
             <div class="search-results" id="searchResults"></div>
         </div>
     </div>
 
-    <!-- BREADCRUMB -->
     <div class="page-header">
         <div class="container">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item"><a href="index.html">Home</a></li>
-                    <li class="breadcrumb-item"><a href="products.html">Serums</a></li>
-                    <li class="breadcrumb-item active">Vitamin C Serum</li>
+                    <li class="breadcrumb-item"><a href="products.html">Moisturizers</a></li>
+                    <li class="breadcrumb-item active">Hydrating Moisturizer</li>
                 </ol>
             </nav>
         </div>
     </div>
 
-    <!-- PRODUCT DETAIL SECTION -->
     <section class="product-detail-section">
         <div class="container">
             <div class="row g-5">
 
-                <!-- Left: Product Images -->
                 <div class="col-12 col-lg-5">
                     <div class="product-detail-img-main">
-                        <div class="detail-img-placeholder">🧴</div>
+                        <div class="detail-img-placeholder">💧</div>
                     </div>
                     <div class="product-thumbnails">
-                        <div class="thumbnail active">🧴</div>
-                        <div class="thumbnail">✨</div>
-                        <div class="thumbnail">💧</div>
+                        <div class="thumbnail active">💧</div>
                         <div class="thumbnail">🌿</div>
+                        <div class="thumbnail">✨</div>
+                        <div class="thumbnail">🫧</div>
                     </div>
                 </div>
 
-                <!-- Right: Product Info -->
                 <div class="col-12 col-lg-7">
+                    <span class="product-brand-detail">Anua</span>
+                    <h1 class="product-title-detail">Hydrating Moisturizer</h1>
 
-                    <span class="product-brand-detail">IUNIK</span>
-                    <h1 class="product-title-detail">Vitamin C Serum</h1>
-
-                    <!-- Rating -->
                     <div class="detail-rating">
                         <i class="bi bi-star-fill"></i>
                         <i class="bi bi-star-fill"></i>
                         <i class="bi bi-star-fill"></i>
                         <i class="bi bi-star-fill"></i>
-                        <i class="bi bi-star-half"></i>
-                        <span class="rating-score">4.5</span>
-                        <span class="rating-count">(128 reviews)</span>
+                        <i class="bi bi-star"></i>
+                        <span class="rating-score">4.0</span>
+                        <span class="rating-count">(96 reviews)</span>
                     </div>
 
-                    <!-- Price -->
                     <div class="detail-price">
-                        <span class="detail-price-new">$29.99</span>
-                        <span class="detail-price-old">$39.99</span>
-                        <span class="detail-discount">-25% OFF</span>
+                        <span class="detail-price-new">$24.99</span>
+                        <span class="detail-price-old">$32.99</span>
+                        <span class="detail-discount">-24% OFF</span>
                     </div>
 
-                    <!-- Description -->
                     <p class="detail-description">
-                        A powerful brightening serum packed with 70% Jeju Vitamin C and 30% Niacinamide. 
-                        Helps reduce dark spots, even skin tone, and boost radiance. Suitable for all skin types, 
-                        especially dull and uneven skin.
+                        A deeply hydrating moisturizer enriched with Heartleaf extract and Hyaluronic Acid.
+                        Provides long-lasting moisture, soothes irritated skin, and strengthens the skin barrier.
+                        Perfect for dry and sensitive skin types looking for intense hydration.
                     </p>
 
-                    <!-- Skin Type Tags -->
                     <div class="skin-type-tags">
-                        <span class="skin-tag">✓ All Skin Types</span>
+                        <span class="skin-tag">✓ Dry Skin</span>
+                        <span class="skin-tag">✓ Sensitive Skin</span>
                         <span class="skin-tag">✓ Vegan</span>
-                        <span class="skin-tag">✓ Cruelty Free</span>
                         <span class="skin-tag">✓ Fragrance Free</span>
                     </div>
 
-                    <!-- Quantity + Add to Cart -->
                     <div class="detail-actions">
                         <div class="quantity-selector">
                             <button class="qty-btn" onclick="decreaseQty()">−</button>
                             <span id="qty">1</span>
                             <button class="qty-btn" onclick="increaseQty()">+</button>
                         </div>
-                        <button class="btn btn-primary-petal detail-cart-btn" onclick="addToCart()">
+                        <button class="btn btn-primary-petal detail-cart-btn" onclick="addToCart('Hydrating Moisturizer', 'Anua', 24.99, '💧')">
                             <i class="bi bi-bag-plus"></i> Add to Cart
                         </button>
                         <button class="btn detail-wish-btn">
@@ -149,7 +128,6 @@
                         </button>
                     </div>
 
-                    <!-- Delivery Info -->
                     <div class="delivery-info">
                         <div class="delivery-item">
                             <i class="bi bi-truck"></i>
@@ -164,11 +142,9 @@
                             <span>100% authentic products</span>
                         </div>
                     </div>
-
                 </div>
             </div>
 
-            <!-- TABS SECTION -->
             <div class="product-tabs">
                 <ul class="nav nav-tabs petal-tabs" id="productTabs">
                     <li class="nav-item">
@@ -186,67 +162,56 @@
                 </ul>
 
                 <div class="tab-content petal-tab-content">
-
-                    <!-- Description Tab -->
                     <div class="tab-pane fade show active" id="description">
-                        <p>The IUNIK Vitamin C Serum is formulated with a high concentration of stabilized Vitamin C derived from Jeju citrus fruits. This lightweight serum absorbs quickly and works to visibly brighten skin, reduce the appearance of dark spots, and protect against environmental damage.</p>
-                        <p>With the added benefits of Niacinamide, this serum also helps minimize pores and improve overall skin texture for a smoother, more radiant complexion.</p>
+                        <p>The Anua Hydrating Moisturizer is formulated with 77% Heartleaf extract, known for its powerful soothing and anti-inflammatory properties. This lightweight yet deeply nourishing cream absorbs quickly without leaving a greasy residue.</p>
+                        <p>With added Hyaluronic Acid and Ceramides, this moisturizer locks in moisture for up to 72 hours, making it perfect for dry, dehydrated, or sensitive skin types.</p>
                     </div>
-
-                    <!-- Ingredients Tab -->
                     <div class="tab-pane fade" id="ingredients">
                         <p><strong>Key Ingredients:</strong></p>
                         <ul class="ingredients-list">
-                            <li>🍊 <strong>70% Vitamin C</strong> — Brightens and protects skin</li>
-                            <li>💧 <strong>30% Niacinamide</strong> — Minimizes pores, evens tone</li>
-                            <li>🌿 <strong>Centella Asiatica</strong> — Soothes and calms irritation</li>
-                            <li>✨ <strong>Hyaluronic Acid</strong> — Deep hydration</li>
+                            <li>🌿 <strong>77% Heartleaf Extract</strong> — Soothes and calms irritation</li>
+                            <li>💧 <strong>Hyaluronic Acid</strong> — Deep long-lasting hydration</li>
+                            <li>🛡️ <strong>Ceramides</strong> — Strengthens skin barrier</li>
+                            <li>✨ <strong>Niacinamide</strong> — Evens skin tone, minimizes pores</li>
                         </ul>
-                        <p class="ingredients-note">Full ingredients: Water, Ascorbic Acid, Niacinamide, Centella Asiatica Extract, Sodium Hyaluronate, Glycerin, Panthenol...</p>
+                        <p class="ingredients-note">Full ingredients: Water, Houttuynia Cordata Extract, Niacinamide, Sodium Hyaluronate, Ceramide NP, Glycerin...</p>
                     </div>
-
-                    <!-- How to Use Tab -->
                     <div class="tab-pane fade" id="howtouse">
                         <ol class="howtouse-list">
-                            <li>Start with a clean, toned face</li>
-                            <li>Take 2-3 drops of serum onto fingertips</li>
-                            <li>Gently press and pat onto face and neck</li>
-                            <li>Allow to absorb for 1-2 minutes</li>
-                            <li>Follow with moisturizer</li>
-                            <li>Use morning and/or evening — always apply SPF in the morning</li>
+                            <li>Apply to clean, toned skin</li>
+                            <li>Take a small amount onto fingertips</li>
+                            <li>Gently massage onto face and neck in upward motions</li>
+                            <li>Allow to fully absorb before applying SPF</li>
+                            <li>Use morning and evening for best results</li>
                         </ol>
                     </div>
-
-                    <!-- Reviews Tab -->
                     <div class="tab-pane fade" id="reviews">
                         <div class="review-card">
                             <div class="review-header">
-                                <strong>Sarah M.</strong>
+                                <strong>Mia L.</strong>
                                 <div class="review-stars">
                                     <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
                                     <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
                                     <i class="bi bi-star-fill"></i>
                                 </div>
                             </div>
-                            <p>"My skin has never looked brighter! I've been using this for 3 weeks and already see a difference in my dark spots."</p>
+                            <p>"My dry skin has never felt this hydrated. I use it morning and night and it keeps my skin plump all day!"</p>
                         </div>
                         <div class="review-card">
                             <div class="review-header">
-                                <strong>Emily K.</strong>
+                                <strong>Priya K.</strong>
                                 <div class="review-stars">
                                     <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
                                     <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
                                     <i class="bi bi-star"></i>
                                 </div>
                             </div>
-                            <p>"Light texture, absorbs fast. Love that it has no fragrance — great for my sensitive skin."</p>
+                            <p>"Lightweight and absorbs fast. Great for layering under sunscreen. No breakouts either!"</p>
                         </div>
                     </div>
-
                 </div>
             </div>
 
-            <!-- RELATED PRODUCTS -->
             <div class="related-products">
                 <div class="section-header">
                     <h2>You May Also Like</h2>
@@ -256,16 +221,16 @@
                         <div class="product-card">
                             <div class="product-img">
                                 <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
-                                <div class="product-img-placeholder">💧</div>
+                                <div class="product-img-placeholder">🧴</div>
                             </div>
                             <div class="product-info">
-                                <span class="product-brand">Anua</span>
-                                <h6><a href="product-detail.html">Hydrating Moisturizer</a></h6>
+                                <span class="product-brand">IUNIK</span>
+                                <h6><a href="vitamin-c-serum.html">Vitamin C Serum</a></h6>
                                 <div class="product-price">
-                                    <span class="price-new">$24.99</span>
-                                    <span class="price-old">$32.99</span>
+                                    <span class="price-new">$29.99</span>
+                                    <span class="price-old">$39.99</span>
                                 </div>
-                                <button class="btn btn-add-cart" onclick="addToCart()">
+                                <button class="btn btn-add-cart" onclick="addToCart('Vitamin C Serum', 'IUNIK', 29.99, '🧴')">
                                     <i class="bi bi-bag-plus"></i> Add to Cart
                                 </button>
                             </div>
@@ -279,12 +244,12 @@
                             </div>
                             <div class="product-info">
                                 <span class="product-brand">Beauty of Joseon</span>
-                                <h6><a href="product-detail.html">Glow Sunscreen SPF 50</a></h6>
+                                <h6><a href="glow-sunscreen.html">Glow Sunscreen SPF 50</a></h6>
                                 <div class="product-price">
                                     <span class="price-new">$19.99</span>
                                     <span class="price-old">$26.99</span>
                                 </div>
-                                <button class="btn btn-add-cart" onclick="addToCart()">
+                                <button class="btn btn-add-cart" onclick="addToCart('Glow Sunscreen SPF 50', 'Beauty of Joseon', 19.99, '☀️')">
                                     <i class="bi bi-bag-plus"></i> Add to Cart
                                 </button>
                             </div>
@@ -298,12 +263,12 @@
                             </div>
                             <div class="product-info">
                                 <span class="product-brand">Medicube</span>
-                                <h6><a href="product-detail.html">Rose Clay Mask</a></h6>
+                                <h6><a href="rose-clay-mask.html">Rose Clay Mask</a></h6>
                                 <div class="product-price">
                                     <span class="price-new">$34.99</span>
                                     <span class="price-old">$44.99</span>
                                 </div>
-                                <button class="btn btn-add-cart" onclick="addToCart()">
+                                <button class="btn btn-add-cart" onclick="addToCart('Rose Clay Mask', 'Medicube', 34.99, '🌿')">
                                     <i class="bi bi-bag-plus"></i> Add to Cart
                                 </button>
                             </div>
@@ -317,4 +282,72 @@
                             </div>
                             <div class="product-info">
                                 <span class="product-brand">Barulab</span>
-                                <h6><a href="produc
+                                <h6><a href="gentle-foam-cleanser.html">Gentle Foam Cleanser</a></h6>
+                                <div class="product-price">
+                                    <span class="price-new">$18.99</span>
+                                    <span class="price-old">$24.99</span>
+                                </div>
+                                <button class="btn btn-add-cart" onclick="addToCart('Gentle Foam Cleanser', 'Barulab', 18.99, '🫧')">
+                                    <i class="bi bi-bag-plus"></i> Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h3 class="footer-brand">petal</h3>
+                    <p class="footer-desc">Your go-to destination for clean, effective, and beautiful skincare.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-tiktok"></i></a>
+                        <a href="#"><i class="bi bi-pinterest"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="footer-heading">Quick Links</h6>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Shop</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="footer-heading">Categories</h6>
+                    <ul class="footer-links">
+                        <li><a href="products.html">Cleansers</a></li>
+                        <li><a href="products.html">Moisturizers</a></li>
+                        <li><a href="products.html">Serums</a></li>
+                        <li><a href="products.html">Sunscreen</a></li>
+                        <li><a href="products.html">Masks</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h6 class="footer-heading">Contact Us</h6>
+                    <ul class="footer-contact">
+                        <li><i class="bi bi-envelope"></i> hello@petal.com</li>
+                        <li><i class="bi bi-telephone"></i> +1 (555) 123-4567</li>
+                        <li><i class="bi bi-geo-alt"></i> Istanbul, Turkey</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Petal Skincare. All rights reserved. Made with 🌸</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

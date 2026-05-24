@@ -8,10 +8,104 @@ function updateCartCount() {
     });
 }
 
-function addToCart() {
+function renderCart() {
+    const tbody = document.getElementById('cartBody');
+    if (!tbody) return;
+
+    if (cartItems.length === 0) {
+        tbody.innerHTML = `
+            <tr id="emptyCartRow">
+                <td colspan="5" class="empty-cart">
+                    <div>
+                        <p>🛒</p>
+                        <p>Your cart is empty</p>
+                        <a href="products.html" class="btn btn-primary-petal mt-2">Shop Now</a>
+                    </div>
+                </td>
+            </tr>
+        `;
+        updateSummary();
+        return;
+    }
+
+    tbody.innerHTML = cartItems.map(item => `
+        <tr id="${item.id}">
+            <td>
+                <div class="cart-product">
+                    <div class="cart-product-img">${item.emoji}</div>
+                    <div class="cart-product-info">
+                        <span class="cart-product-brand">${item.brand}</span>
+                        <h6>${item.name}</h6>
+                    </div>
+                </div>
+            </td>
+            <td class="cart-price" data-price="${item.price}">$${item.price.toFixed(2)}</td>
+            <td>
+                <div class="cart-qty">
+                    <button class="qty-btn" onclick="changeQty('${item.id}', -1)">−</button>
+                    <span class="qty-value">${item.qty}</span>
+                    <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+                </div>
+            </td>
+            <td class="cart-total">$${(item.price * item.qty).toFixed(2)}</td>
+            <td>
+                <button class="cart-remove" onclick="removeItem('${item.id}')">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </td>
+        </tr>
+    `).join('');
+
+    updateSummary();
+}
+
+// Load cart count from localStorage on every page
+window.addEventListener('DOMContentLoaded', function() {
+    const savedCount = localStorage.getItem('petalCartCount');
+    const savedCart = localStorage.getItem('petalCart');
+
+    if (savedCount) {
+        cartCount = parseInt(savedCount);
+        updateCartCount();
+    }
+
+    if (savedCart) {
+        cartItems = JSON.parse(savedCart);
+    }
+
+    // If we are on cart page, render the items
+    if (document.getElementById('cartBody')) {
+        renderCart();
+    }
+});
+
+// ── CART DATA ──
+let cartItems = [];
+
+function addToCart(name, brand, price, emoji) {
+    // Check if item already exists in cart
+    const existing = cartItems.find(item => item.name === name);
+
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cartItems.push({
+            id: 'item' + Date.now(),
+            name,
+            brand,
+            price,
+            emoji,
+            qty: 1
+        });
+    }
+
     cartCount++;
     updateCartCount();
-    showNotification('🛒 Item added to cart!');
+    showNotification('🛒 ' + name + ' added to cart!');
+
+    // Save to localStorage so cart.html can read it
+    localStorage.setItem('petalCart', JSON.stringify(cartItems));
+    localStorage.setItem('petalCartCount', cartCount);
 }
 
 // ── NOTIFICATION TOAST ──
@@ -108,6 +202,17 @@ function changeQty(itemId, change) {
     qtyEl.textContent = qty;
     row.querySelector('.cart-total').textContent = '$' + (price * qty).toFixed(2);
 
+    // Sync with cartItems
+    const item = cartItems.find(i => i.id === itemId);
+    if (item) {
+        cartCount += (qty - item.qty);
+        if (cartCount < 0) cartCount = 0;
+        item.qty = qty;
+        updateCartCount();
+        localStorage.setItem('petalCart', JSON.stringify(cartItems));
+        localStorage.setItem('petalCartCount', cartCount);
+    }
+
     updateSummary();
 }
 
@@ -117,10 +222,20 @@ function removeItem(itemId) {
         row.style.transition = 'opacity 0.3s';
         row.style.opacity = '0';
         setTimeout(() => {
+            // Remove from cartItems array
+            const item = cartItems.find(i => i.id === itemId);
+            if (item) {
+                cartCount -= item.qty;
+                if (cartCount < 0) cartCount = 0;
+                updateCartCount();
+            }
+            cartItems = cartItems.filter(i => i.id !== itemId);
+            localStorage.setItem('petalCart', JSON.stringify(cartItems));
+            localStorage.setItem('petalCartCount', cartCount);
+
             row.remove();
             updateSummary();
 
-            // Show empty cart message if no items left
             const tbody = document.getElementById('cartBody');
             if (tbody && tbody.querySelectorAll('tr').length === 0) {
                 tbody.innerHTML = `
@@ -190,24 +305,63 @@ if (priceRange && priceValue) {
 function filterProducts() {
     const maxPrice = priceRange ? parseInt(priceRange.value) : 100;
 
+    // Get selected categories
     const selectedCategories = [];
-    document.querySelectorAll('.filter-check input[type="checkbox"]:checked').forEach(cb => {
+    document.querySelectorAll('.filter-check input[id]:checked').forEach(cb => {
         selectedCategories.push(cb.id.toLowerCase());
     });
 
-    document.querySelectorAll('.product-card').forEach(card => {
-        const priceEl = card.querySelector('.price-new');
-        if (!priceEl) return;
-
-        const price = parseFloat(priceEl.textContent.replace('$', ''));
-        const show = price <= maxPrice;
-
-        card.closest('.col-6').style.display = show ? '' : 'none';
+    // Get selected brands
+    const selectedBrands = [];
+    ['iunik', 'anua', 'joseon', 'medicube', 'barulab'].forEach(brand => {
+        const cb = document.getElementById(brand);
+        if (cb && cb.checked) selectedBrands.push(brand);
     });
+
+    // Get selected skin types
+    const selectedSkins = [];
+    ['normal', 'dry', 'oily', 'combination', 'sensitive'].forEach(skin => {
+        const cb = document.getElementById(skin);
+        if (cb && cb.checked) selectedSkins.push(skin);
+    });
+
+    // Get selected categories from category checkboxes
+    const selectedCats = [];
+    ['cleansers', 'moisturizers', 'serums', 'sunscreen', 'masks'].forEach(cat => {
+        const cb = document.getElementById(cat);
+        if (cb && cb.checked) selectedCats.push(cat);
+    });
+
+    let visibleCount = 0;
+
+    document.querySelectorAll('[data-category]').forEach(card => {
+        const category = card.dataset.category;
+        const brand = card.dataset.brand;
+        const skin = card.dataset.skin;
+        const price = parseFloat(card.dataset.price);
+
+        const priceMatch = price <= maxPrice;
+        const categoryMatch = selectedCats.length === 0 || selectedCats.includes(category);
+        const brandMatch = selectedBrands.length === 0 || selectedBrands.includes(brand);
+        const skinMatch = selectedSkins.length === 0 || selectedSkins.includes(skin) || skin === 'all';
+
+        if (priceMatch && categoryMatch && brandMatch && skinMatch) {
+            card.style.display = '';
+            visibleCount++;
+        } else {
+            card.style.display = 'none';
+        }
+    });
+
+    // Update results count
+    const resultsCount = document.querySelector('.results-count');
+    if (resultsCount) {
+        resultsCount.innerHTML = `Showing <strong>${visibleCount}</strong> of 6 products`;
+    }
 }
 
 // Filter checkboxes
-document.querySelectorAll('.filter-check input').forEach(cb => {
+document.querySelectorAll('.filter-check input[type="checkbox"]').forEach(cb => {
     cb.addEventListener('change', filterProducts);
 });
 
@@ -410,4 +564,14 @@ function handleSearch(query) {
             </div>
         </a>
     `).join('');
+}
+
+// ── CONTACT FORM ──
+const contactForm = document.getElementById('contactForm');
+if (contactForm) {
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        showNotification('✅ Message sent! We will get back to you soon.');
+        contactForm.reset();
+    });
 }

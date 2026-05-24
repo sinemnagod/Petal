@@ -33,8 +33,8 @@
                     <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="products.html">Shop</a></li>
                     <li class="nav-item"><a class="nav-link" href="products.html">Categories</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html#contact">Contact</a></li>
                 </ul>
                 <div class="nav-icons d-flex align-items-center gap-3">
                     <a href="#" onclick="toggleSearch(event)"><i class="bi bi-search"></i></a>
@@ -99,91 +99,15 @@
                                     </tr>
                                 </thead>
                                 <tbody id="cartBody">
-
-                                    <!-- Cart Item 1 -->
-                                    <tr id="item1">
-                                        <td>
-                                            <div class="cart-product">
-                                                <div class="cart-product-img">🧴</div>
-                                                <div class="cart-product-info">
-                                                    <span class="cart-product-brand">IUNIK</span>
-                                                    <h6>Vitamin C Serum</h6>
-                                                    <small>30ml</small>
-                                                </div>
+                                    <tr id="emptyCartRow">
+                                        <td colspan="5" class="empty-cart">
+                                            <div>
+                                                <p>🛒</p>
+                                                <p>Your cart is empty</p>
+                                                <a href="products.html" class="btn btn-primary-petal mt-2">Shop Now</a>
                                             </div>
-                                        </td>
-                                        <td class="cart-price" data-price="29.99">$29.99</td>
-                                        <td>
-                                            <div class="cart-qty">
-                                                <button class="qty-btn" onclick="changeQty('item1', -1)">−</button>
-                                                <span class="qty-value">1</span>
-                                                <button class="qty-btn" onclick="changeQty('item1', 1)">+</button>
-                                            </div>
-                                        </td>
-                                        <td class="cart-total">$29.99</td>
-                                        <td>
-                                            <button class="cart-remove" onclick="removeItem('item1')">
-                                                <i class="bi bi-x-lg"></i>
-                                            </button>
                                         </td>
                                     </tr>
-
-                                    <!-- Cart Item 2 -->
-                                    <tr id="item2">
-                                        <td>
-                                            <div class="cart-product">
-                                                <div class="cart-product-img">💧</div>
-                                                <div class="cart-product-info">
-                                                    <span class="cart-product-brand">Anua</span>
-                                                    <h6>Hydrating Moisturizer</h6>
-                                                    <small>50ml</small>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="cart-price" data-price="24.99">$24.99</td>
-                                        <td>
-                                            <div class="cart-qty">
-                                                <button class="qty-btn" onclick="changeQty('item2', -1)">−</button>
-                                                <span class="qty-value">2</span>
-                                                <button class="qty-btn" onclick="changeQty('item2', 1)">+</button>
-                                            </div>
-                                        </td>
-                                        <td class="cart-total">$49.98</td>
-                                        <td>
-                                            <button class="cart-remove" onclick="removeItem('item2')">
-                                                <i class="bi bi-x-lg"></i>
-                                            </button>
-                                        </td>
-                                    </tr>
-
-                                    <!-- Cart Item 3 -->
-                                    <tr id="item3">
-                                        <td>
-                                            <div class="cart-product">
-                                                <div class="cart-product-img">☀️</div>
-                                                <div class="cart-product-info">
-                                                    <span class="cart-product-brand">Beauty of Joseon</span>
-                                                    <h6>Glow Sunscreen SPF 50</h6>
-                                                    <small>50ml</small>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="cart-price" data-price="19.99">$19.99</td>
-                                        <td>
-                                            <div class="cart-qty">
-                                                <button class="qty-btn" onclick="changeQty('item3', -1)">−</button>
-                                                <span class="qty-value">1</span>
-                                                <button class="qty-btn" onclick="changeQty('item3', 1)">+</button>
-                                            </div>
-                                        </td>
-                                        <td class="cart-total">$19.99</td>
-                                        <td>
-                                            <button class="cart-remove" onclick="removeItem('item3')">
-                                                <i class="bi bi-x-lg"></i>
-                                            </button>
-                                        </td>
-                                    </tr>
-
                                 </tbody>
                             </table>
                         </div>
@@ -214,8 +138,8 @@
                         <h5 class="summary-title">Order Summary</h5>
 
                         <div class="summary-row">
-                            <span id="itemCountLabel">Subtotal (3 items)</span>
-                            <span id="subtotalDisplay">$99.96</span>
+                            <span id="itemCountLabel">Subtotal (0 items)</span>
+                            <span id="subtotalDisplay">$0.00</span>
                         </div>
                         <div class="summary-row">
                             <span>Shipping</span>
@@ -230,7 +154,7 @@
 
                         <div class="summary-total">
                             <span>Total</span>
-                            <span id="totalDisplay">$99.96</span>
+                            <span id="totalDisplay">$0.00</span>
                         </div>
 
                         <button class="btn btn-primary-petal w-100 checkout-btn" onclick="window.location.href='dashboard.html'">

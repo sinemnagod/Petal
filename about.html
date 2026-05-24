@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About & Contact – Petal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement-bar">
+        🌿 Free shipping on orders over $50 &nbsp;|&nbsp; Use code <strong>GLOW20</strong> for 20% off 🌸
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">petal</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="products.html">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html#contact">Contact</a></li>
+                </ul>
+                <div class="nav-icons d-flex align-items-center gap-3">
+                    <a href="#" onclick="toggleSearch(event)"><i class="bi bi-search"></i></a>
+                    <a href="login.html"><i class="bi bi-person"></i></a>
+                    <a href="#"><i class="bi bi-heart"></i></a>
+                    <a href="cart.html" class="cart-icon">
+                        <i class="bi bi-bag"></i>
+                        <span class="cart-badge" id="cartCount">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SEARCH BAR -->
+    <div class="search-bar-wrapper" id="searchBar">
+        <div class="container">
+            <div class="search-inner">
+                <input type="text" id="searchInput" placeholder="Search for products, brands..."
+                       oninput="handleSearch(this.value)">
+                <i class="bi bi-search search-bar-icon"></i>
+                <button class="search-close" onclick="toggleSearch(event)">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+        <div class="container">
+            <h1>About & Contact</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item active">About</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section">
+        <div class="container">
+
+            <!-- Brand Story -->
+            <div class="row align-items-center g-5 mb-5">
+                <div class="col-12 col-lg-6">
+                    <div class="about-img-placeholder">🌸</div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <span class="about-tag">Our Story</span>
+                    <h2>Born From a Love of <span class="hero-highlight">Clean Beauty</span></h2>
+                    <p>Petal was founded in 2020 with one simple mission — to make clean, effective skincare accessible to everyone. We believe that what you put on your skin matters just as much as what you put in your body.</p>
+                    <p>Every product in our collection is carefully curated, dermatologist tested, and free from harmful ingredients. We partner with the most trusted skincare brands from around the world to bring you the very best.</p>
+                    <a href="products.html" class="btn btn-primary-petal mt-3">Explore Our Products →</a>
+                </div>
+            </div>
+
+            <!-- Values -->
+            <div class="about-values">
+                <div class="section-header">
+                    <h2>Our Values</h2>
+                    <p>Everything we do is guided by these principles</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="value-card">
+                            <div class="value-icon">🌿</div>
+                            <h5>Clean Ingredients</h5>
+                            <p>We only carry products with safe, natural, and transparent ingredients.</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="value-card">
+                            <div class="value-icon">🔬</div>
+                            <h5>Science Backed</h5>
+                            <p>Every product is dermatologist tested and clinically proven to work.</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="value-card">
+                            <div class="value-icon">🐰</div>
+                            <h5>Cruelty Free</h5>
+                            <p>We are 100% cruelty free. We love animals and never test on them.</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6 col-lg-3">
+                        <div class="value-card">
+                            <div class="value-icon">♻️</div>
+                            <h5>Sustainable</h5>
+                            <p>We are committed to eco-friendly packaging and sustainable practices.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="about-stats">
+                <div class="row g-4 text-center">
+                    <div class="col-6 col-md-3">
+                        <h3>10K+</h3>
+                        <p>Happy Customers</p>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <h3>50+</h3>
+                        <p>Curated Products</p>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <h3>15+</h3>
+                        <p>Trusted Brands</p>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <h3>4.8⭐</h3>
+                        <p>Average Rating</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p>We'd love to hear from you. Send us a message and we'll respond within 24 hours.</p>
+            </div>
+
+            <div class="row g-5">
+
+                <!-- Contact Info -->
+                <div class="col-12 col-lg-4">
+                    <div class="contact-info-card">
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="bi bi-envelope"></i>
+                            </div>
+                            <div>
+                                <h6>Email Us</h6>
+                                <p>hello@petal.com</p>
+                                <p>support@petal.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="bi bi-telephone"></i>
+                            </div>
+                            <div>
+                                <h6>Call Us</h6>
+                                <p>+1 (555) 123-4567</p>
+                                <p>Mon–Fri, 9am–6pm</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="bi bi-geo-alt"></i>
+                            </div>
+                            <div>
+                                <h6>Visit Us</h6>
+                                <p>Istanbul, Turkey</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="bi bi-instagram"></i>
+                            </div>
+                            <div>
+                                <h6>Follow Us</h6>
+                                <div class="contact-socials">
+                                    <a href="#">Instagram</a>
+                                    <a href="#">TikTok</a>
+                                    <a href="#">Pinterest</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="col-12 col-lg-8">
+                    <div class="contact-form-card">
+                        <form id="contactForm">
+                            <div class="row g-3">
+                                <div class="col-12 col-md-6">
+                                    <div class="form-group-petal">
+                                        <label>First Name</label>
+                                        <div class="input-icon-wrapper">
+                                            <i class="bi bi-person input-icon"></i>
+                                            <input type="text" class="form-control petal-input" placeholder="Jane" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <div class="form-group-petal">
+                                        <label>Last Name</label>
+                                        <div class="input-icon-wrapper">
+                                            <i class="bi bi-person input-icon"></i>
+                                            <input type="text" class="form-control petal-input" placeholder="Doe" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group-petal">
+                                        <label>Email Address</label>
+                                        <div class="input-icon-wrapper">
+                                            <i class="bi bi-envelope input-icon"></i>
+                                            <input type="email" class="form-control petal-input" placeholder="hello@example.com" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group-petal">
+                                        <label>Subject</label>
+                                        <div class="input-icon-wrapper">
+                                            <i class="bi bi-chat input-icon"></i>
+                                            <input type="text" class="form-control petal-input" placeholder="How can we help?" required>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-group-petal">
+                                        <label>Message</label>
+                                        <textarea class="form-control petal-input petal-textarea" rows="5" placeholder="Write your message here..." required></textarea>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary-petal w-100 auth-btn">
+                                        Send Message 🌸
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h3 class="footer-brand">petal</h3>
+                    <p class="footer-desc">Your go-to destination for clean, effective, and beautiful skincare.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-tiktok"></i></a>
+                        <a href="#"><i class="bi bi-pinterest"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="footer-heading">Quick Links</h6>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Shop</a></li>
+                        <li><a href="login.html">Login</a></li>
+                        <li><a href="register.html">Register</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="footer-heading">Categories</h6>
+                    <ul class="footer-links">
+                        <li><a href="#">Cleansers</a></li>
+                        <li><a href="#">Moisturizers</a></li>
+                        <li><a href="#">Serums</a></li>
+                        <li><a href="#">Sunscreen</a></li>
+                        <li><a href="#">Masks</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h6 class="footer-heading">Contact Us</h6>
+                    <ul class="footer-contact">
+                        <li><i class="bi bi-envelope"></i> hello@petal.com</li>
+                        <li><i class="bi bi-telephone"></i> +1 (555) 123-4567</li>
+                        <li><i class="bi bi-geo-alt"></i> Istanbul, Turkey</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Petal Skincare. All rights reserved. Made with 🌸</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
