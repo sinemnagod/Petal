@@ -37,7 +37,7 @@
                     <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
                 </ul>
                 <div class="nav-icons d-flex align-items-center gap-3">
-                    <a href="#"><i class="bi bi-search"></i></a>
+                    <a href="#" onclick="toggleSearch(event)"><i class="bi bi-search"></i></a>
                     <a href="login.html"><i class="bi bi-person"></i></a>
                     <a href="#"><i class="bi bi-heart"></i></a>
                     <a href="cart.html" class="cart-icon">
@@ -48,6 +48,21 @@
             </div>
         </div>
     </nav>
+
+    <!-- SEARCH BAR -->
+    <div class="search-bar-wrapper" id="searchBar">
+        <div class="container">
+            <div class="search-inner">
+                <input type="text" id="searchInput" placeholder="Search for products, brands..." 
+                    oninput="handleSearch(this.value)">
+                <i class="bi bi-search search-bar-icon"></i>
+                <button class="search-close" onclick="toggleSearch(event)">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
 
     <!-- PAGE HEADER -->
     <div class="page-header">

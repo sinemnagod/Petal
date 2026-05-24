@@ -1741,3 +1741,122 @@ h1, h2, h3, h4 {
     color: var(--rose);
     font-weight: 700;
 }
+
+/* ── Search Bar ── */
+.search-bar-wrapper {
+    background: white;
+    border-bottom: 1px solid #f0dde3;
+    padding: 15px 0;
+    display: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.search-bar-wrapper.active {
+    display: block;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.search-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-inner input {
+    width: 100%;
+    padding: 12px 50px 12px 45px;
+    border: 1.5px solid #f0dde3;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    transition: border-color 0.3s;
+    background: var(--cream);
+}
+
+.search-inner input:focus {
+    border-color: var(--rose);
+}
+
+.search-bar-icon {
+    position: absolute;
+    left: 16px;
+    color: #aaa;
+    font-size: 1rem;
+}
+
+.search-close {
+    position: absolute;
+    right: 16px;
+    background: none;
+    border: none;
+    color: #aaa;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.search-close:hover {
+    color: var(--rose);
+}
+
+/* Search Results */
+.search-results {
+    margin-top: 12px;
+    display: none;
+}
+
+.search-results.active {
+    display: block;
+}
+
+.search-result-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+    color: var(--dark);
+}
+
+.search-result-item:hover {
+    background: var(--cream);
+    color: var(--rose);
+}
+
+.search-result-emoji {
+    font-size: 1.5rem;
+    width: 40px;
+    height: 40px;
+    background: var(--cream);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-result-info strong {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.search-result-info span {
+    font-size: 0.78rem;
+    color: #aaa;
+}
+
+.search-no-results {
+    text-align: center;
+    padding: 15px;
+    color: #aaa;
+    font-size: 0.88rem;
+}

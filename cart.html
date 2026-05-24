@@ -37,7 +37,7 @@
                     <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
                 </ul>
                 <div class="nav-icons d-flex align-items-center gap-3">
-                    <a href="#"><i class="bi bi-search"></i></a>
+                    <a href="#" onclick="toggleSearch(event)"><i class="bi bi-search"></i></a>
                     <a href="login.html"><i class="bi bi-person"></i></a>
                     <a href="#"><i class="bi bi-heart"></i></a>
                     <a href="cart.html" class="cart-icon">
@@ -48,6 +48,21 @@
             </div>
         </div>
     </nav>
+
+    <!-- SEARCH BAR -->
+    <div class="search-bar-wrapper" id="searchBar">
+        <div class="container">
+            <div class="search-inner">
+                <input type="text" id="searchInput" placeholder="Search for products, brands..." 
+                    oninput="handleSearch(this.value)">
+                <i class="bi bi-search search-bar-icon"></i>
+                <button class="search-close" onclick="toggleSearch(event)">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
 
     <!-- PAGE HEADER -->
     <div class="page-header">
@@ -83,10 +98,10 @@
                                         <th></th>
                                     </tr>
                                 </thead>
-                                <tbody>
+                                <tbody id="cartBody">
 
                                     <!-- Cart Item 1 -->
-                                    <tr>
+                                    <tr id="item1">
                                         <td>
                                             <div class="cart-product">
                                                 <div class="cart-product-img">🧴</div>
@@ -97,24 +112,24 @@
                                                 </div>
                                             </div>
                                         </td>
-                                        <td class="cart-price">$29.99</td>
+                                        <td class="cart-price" data-price="29.99">$29.99</td>
                                         <td>
                                             <div class="cart-qty">
-                                                <button class="qty-btn">−</button>
-                                                <span>1</span>
-                                                <button class="qty-btn">+</button>
+                                                <button class="qty-btn" onclick="changeQty('item1', -1)">−</button>
+                                                <span class="qty-value">1</span>
+                                                <button class="qty-btn" onclick="changeQty('item1', 1)">+</button>
                                             </div>
                                         </td>
                                         <td class="cart-total">$29.99</td>
                                         <td>
-                                            <button class="cart-remove">
+                                            <button class="cart-remove" onclick="removeItem('item1')">
                                                 <i class="bi bi-x-lg"></i>
                                             </button>
                                         </td>
                                     </tr>
 
                                     <!-- Cart Item 2 -->
-                                    <tr>
+                                    <tr id="item2">
                                         <td>
                                             <div class="cart-product">
                                                 <div class="cart-product-img">💧</div>
@@ -125,24 +140,24 @@
                                                 </div>
                                             </div>
                                         </td>
-                                        <td class="cart-price">$24.99</td>
+                                        <td class="cart-price" data-price="24.99">$24.99</td>
                                         <td>
                                             <div class="cart-qty">
-                                                <button class="qty-btn">−</button>
-                                                <span>2</span>
-                                                <button class="qty-btn">+</button>
+                                                <button class="qty-btn" onclick="changeQty('item2', -1)">−</button>
+                                                <span class="qty-value">2</span>
+                                                <button class="qty-btn" onclick="changeQty('item2', 1)">+</button>
                                             </div>
                                         </td>
                                         <td class="cart-total">$49.98</td>
                                         <td>
-                                            <button class="cart-remove">
+                                            <button class="cart-remove" onclick="removeItem('item2')">
                                                 <i class="bi bi-x-lg"></i>
                                             </button>
                                         </td>
                                     </tr>
 
                                     <!-- Cart Item 3 -->
-                                    <tr>
+                                    <tr id="item3">
                                         <td>
                                             <div class="cart-product">
                                                 <div class="cart-product-img">☀️</div>
@@ -153,17 +168,17 @@
                                                 </div>
                                             </div>
                                         </td>
-                                        <td class="cart-price">$19.99</td>
+                                        <td class="cart-price" data-price="19.99">$19.99</td>
                                         <td>
                                             <div class="cart-qty">
-                                                <button class="qty-btn">−</button>
-                                                <span>1</span>
-                                                <button class="qty-btn">+</button>
+                                                <button class="qty-btn" onclick="changeQty('item3', -1)">−</button>
+                                                <span class="qty-value">1</span>
+                                                <button class="qty-btn" onclick="changeQty('item3', 1)">+</button>
                                             </div>
                                         </td>
                                         <td class="cart-total">$19.99</td>
                                         <td>
-                                            <button class="cart-remove">
+                                            <button class="cart-remove" onclick="removeItem('item3')">
                                                 <i class="bi bi-x-lg"></i>
                                             </button>
                                         </td>
@@ -187,7 +202,7 @@
                         <h6>Have a Coupon?</h6>
                         <div class="coupon-input">
                             <input type="text" class="form-control petal-input" placeholder="Enter coupon code">
-                            <button class="btn btn-primary-petal">Apply</button>
+                            <button class="btn btn-primary-petal" onclick="applyCoupon()">Apply</button>
                         </div>
                     </div>
 
@@ -199,26 +214,26 @@
                         <h5 class="summary-title">Order Summary</h5>
 
                         <div class="summary-row">
-                            <span>Subtotal (3 items)</span>
-                            <span>$99.96</span>
+                            <span id="itemCountLabel">Subtotal (3 items)</span>
+                            <span id="subtotalDisplay">$99.96</span>
                         </div>
                         <div class="summary-row">
                             <span>Shipping</span>
                             <span class="free-shipping">FREE</span>
                         </div>
-                        <div class="summary-row discount-row">
+                        <div class="summary-row discount-row" id="discountRow" style="display:none;">
                             <span>Discount (GLOW20)</span>
-                            <span>− $19.99</span>
+                            <span id="discountDisplay">− $0.00</span>
                         </div>
 
                         <div class="summary-divider"></div>
 
                         <div class="summary-total">
                             <span>Total</span>
-                            <span>$79.97</span>
+                            <span id="totalDisplay">$99.96</span>
                         </div>
 
-                        <button class="btn btn-primary-petal w-100 checkout-btn">
+                        <button class="btn btn-primary-petal w-100 checkout-btn" onclick="window.location.href='dashboard.html'">
                             Proceed to Checkout →
                         </button>
 
@@ -226,7 +241,6 @@
                             ← Continue Shopping
                         </a>
 
-                        <!-- Secure Badges -->
                         <div class="secure-badges">
                             <div class="secure-item">
                                 <i class="bi bi-shield-lock"></i>
@@ -237,7 +251,6 @@
                                 <span>Safe Payment</span>
                             </div>
                         </div>
-
                     </div>
                 </div>
 
